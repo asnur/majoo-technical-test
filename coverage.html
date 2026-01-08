@@ -1,0 +1,1599 @@
+
+<!DOCTYPE html>
+<html>
+	<head>
+		<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+		<title>articles: Go Coverage Report</title>
+		<style>
+			body {
+				background: black;
+				color: rgb(80, 80, 80);
+			}
+			body, pre, #legend span {
+				font-family: Menlo, monospace;
+				font-weight: bold;
+			}
+			#topbar {
+				background: black;
+				position: fixed;
+				top: 0; left: 0; right: 0;
+				height: 42px;
+				border-bottom: 1px solid rgb(80, 80, 80);
+			}
+			#content {
+				margin-top: 50px;
+			}
+			#nav, #legend {
+				float: left;
+				margin-left: 10px;
+			}
+			#legend {
+				margin-top: 12px;
+			}
+			#nav {
+				margin-top: 10px;
+			}
+			#legend span {
+				margin: 0 5px;
+			}
+			.cov0 { color: rgb(192, 0, 0) }
+.cov1 { color: rgb(128, 128, 128) }
+.cov2 { color: rgb(116, 140, 131) }
+.cov3 { color: rgb(104, 152, 134) }
+.cov4 { color: rgb(92, 164, 137) }
+.cov5 { color: rgb(80, 176, 140) }
+.cov6 { color: rgb(68, 188, 143) }
+.cov7 { color: rgb(56, 200, 146) }
+.cov8 { color: rgb(44, 212, 149) }
+.cov9 { color: rgb(32, 224, 152) }
+.cov10 { color: rgb(20, 236, 155) }
+
+		</style>
+	</head>
+	<body>
+		<div id="topbar">
+			<div id="nav">
+				<select id="files">
+				
+				<option value="file0">github.com/asnur/majoo-technical-test/internal/usecase/articles/create.go (100.0%)</option>
+				
+				<option value="file1">github.com/asnur/majoo-technical-test/internal/usecase/articles/delete.go (100.0%)</option>
+				
+				<option value="file2">github.com/asnur/majoo-technical-test/internal/usecase/articles/get.go (100.0%)</option>
+				
+				<option value="file3">github.com/asnur/majoo-technical-test/internal/usecase/articles/mock/mock.go (0.0%)</option>
+				
+				<option value="file4">github.com/asnur/majoo-technical-test/internal/usecase/articles/update.go (100.0%)</option>
+				
+				<option value="file5">github.com/asnur/majoo-technical-test/internal/usecase/articles/usecase.go (100.0%)</option>
+				
+				<option value="file6">github.com/asnur/majoo-technical-test/internal/usecase/di.go (0.0%)</option>
+				
+				<option value="file7">github.com/asnur/majoo-technical-test/internal/usecase/model/article/create.go (0.0%)</option>
+				
+				<option value="file8">github.com/asnur/majoo-technical-test/internal/usecase/model/article/delete.go (0.0%)</option>
+				
+				<option value="file9">github.com/asnur/majoo-technical-test/internal/usecase/model/article/get.go (0.0%)</option>
+				
+				<option value="file10">github.com/asnur/majoo-technical-test/internal/usecase/model/article/update.go (0.0%)</option>
+				
+				<option value="file11">github.com/asnur/majoo-technical-test/internal/usecase/model/user/login.go (0.0%)</option>
+				
+				<option value="file12">github.com/asnur/majoo-technical-test/internal/usecase/model/user/register.go (0.0%)</option>
+				
+				<option value="file13">github.com/asnur/majoo-technical-test/internal/usecase/shared/encryptPassword.go (0.0%)</option>
+				
+				<option value="file14">github.com/asnur/majoo-technical-test/internal/usecase/shared/mock/mock.go (0.0%)</option>
+				
+				<option value="file15">github.com/asnur/majoo-technical-test/internal/usecase/shared/usecase.go (0.0%)</option>
+				
+				<option value="file16">github.com/asnur/majoo-technical-test/internal/usecase/shared/validatePassword.go (0.0%)</option>
+				
+				<option value="file17">github.com/asnur/majoo-technical-test/internal/usecase/shared/validateToken.go (0.0%)</option>
+				
+				<option value="file18">github.com/asnur/majoo-technical-test/internal/usecase/token/authToken.go (76.9%)</option>
+				
+				<option value="file19">github.com/asnur/majoo-technical-test/internal/usecase/token/mock/mock.go (0.0%)</option>
+				
+				<option value="file20">github.com/asnur/majoo-technical-test/internal/usecase/token/refreshToken.go (91.3%)</option>
+				
+				<option value="file21">github.com/asnur/majoo-technical-test/internal/usecase/token/usecase.go (100.0%)</option>
+				
+				<option value="file22">github.com/asnur/majoo-technical-test/internal/usecase/users/login.go (100.0%)</option>
+				
+				<option value="file23">github.com/asnur/majoo-technical-test/internal/usecase/users/mock/mock.go (0.0%)</option>
+				
+				<option value="file24">github.com/asnur/majoo-technical-test/internal/usecase/users/register.go (100.0%)</option>
+				
+				<option value="file25">github.com/asnur/majoo-technical-test/internal/usecase/users/usecase.go (100.0%)</option>
+				
+				</select>
+			</div>
+			<div id="legend">
+				<span>not tracked</span>
+			
+				<span class="cov0">not covered</span>
+				<span class="cov8">covered</span>
+			
+			</div>
+		</div>
+		<div id="content">
+		
+		<pre class="file" id="file0" style="display: none">package articles
+
+import (
+        "context"
+        "errors"
+
+        ucModel "github.com/asnur/majoo-technical-test/internal/usecase/model/article"
+        pkgErr "github.com/asnur/majoo-technical-test/pkg/errors"
+        "gorm.io/gorm"
+)
+
+func (u *usecase) Create(ctx context.Context, req ucModel.ArticleCreateRequest) (ucModel.ArticleCreateResponse, error) <span class="cov8" title="1">{
+        var (
+                response ucModel.ArticleCreateResponse
+                orm      = u.resource.Postgresql.DB
+        )
+
+        // Check if author exists
+        _, err := u.outbound.Repository.Users.Get(ctx, orm, req.ToObModelUsers())
+        if err != nil </span><span class="cov8" title="1">{
+                u.resource.Logger.Errorf("[Create] usecase article create get author error: %s", err.Error())
+                if errors.Is(err, gorm.ErrRecordNotFound) </span><span class="cov8" title="1">{
+                        return ucModel.ArticleCreateResponse{}, pkgErr.ErrUserNotFound
+                }</span>
+                <span class="cov8" title="1">return ucModel.ArticleCreateResponse{}, err</span>
+        }
+
+        // Create article
+        <span class="cov8" title="1">article, err := u.outbound.Repository.Articles.Create(ctx, orm, req.ToObModel())
+        if err != nil </span><span class="cov8" title="1">{
+                u.resource.Logger.Errorf("[Create] usecase article create error: %s", err.Error())
+                return ucModel.ArticleCreateResponse{}, err
+        }</span>
+
+        <span class="cov8" title="1">response = ucModel.ToArticleCreateResponse(article)
+
+        return response, nil</span>
+}
+
+type ICreate interface {
+        Create(ctx context.Context, req ucModel.ArticleCreateRequest) (ucModel.ArticleCreateResponse, error)
+}
+</pre>
+		
+		<pre class="file" id="file1" style="display: none">package articles
+
+import (
+        "context"
+        "errors"
+
+        ucModel "github.com/asnur/majoo-technical-test/internal/usecase/model/article"
+        pkgErr "github.com/asnur/majoo-technical-test/pkg/errors"
+        "gorm.io/gorm"
+)
+
+func (u *usecase) Delete(ctx context.Context, req ucModel.ArticleDeleteRequest) (ucModel.ArticleDeleteResponse, error) <span class="cov8" title="1">{
+        var (
+                response ucModel.ArticleDeleteResponse
+                orm      = u.resource.Postgresql.DB
+        )
+
+        // Check if article exists
+        _, err := u.outbound.Repository.Articles.Get(ctx, orm, req.ToObModel())
+        if err != nil </span><span class="cov8" title="1">{
+                u.resource.Logger.Errorf("[Delete] usecase article delete get error: %s", err.Error())
+                if errors.Is(err, gorm.ErrRecordNotFound) </span><span class="cov8" title="1">{
+                        return ucModel.ArticleDeleteResponse{}, pkgErr.ErrArticleNotFound
+                }</span>
+                <span class="cov8" title="1">u.resource.Logger.Errorf("[Delete] usecase article delete get error: %s", err.Error())
+                return ucModel.ArticleDeleteResponse{}, err</span>
+        }
+
+        // Delete article
+        <span class="cov8" title="1">err = u.outbound.Repository.Articles.Delete(ctx, orm, req.ToObModel().ID)
+        if err != nil </span><span class="cov8" title="1">{
+                if errors.Is(err, gorm.ErrRecordNotFound) </span><span class="cov8" title="1">{
+                        return ucModel.ArticleDeleteResponse{}, pkgErr.ErrArticleNotFound
+                }</span>
+                <span class="cov8" title="1">u.resource.Logger.Errorf("[Delete] usecase article delete error: %s", err.Error())
+                return ucModel.ArticleDeleteResponse{}, err</span>
+        }
+
+        <span class="cov8" title="1">response = ucModel.ToArticleDeleteResponse(req.ID)
+        return response, nil</span>
+}
+
+type IDelete interface {
+        Delete(ctx context.Context, req ucModel.ArticleDeleteRequest) (ucModel.ArticleDeleteResponse, error)
+}
+</pre>
+		
+		<pre class="file" id="file2" style="display: none">package articles
+
+import (
+        "context"
+        "errors"
+
+        obModel "github.com/asnur/majoo-technical-test/internal/outbound/model"
+        ucModel "github.com/asnur/majoo-technical-test/internal/usecase/model/article"
+        pkgErr "github.com/asnur/majoo-technical-test/pkg/errors"
+        "gorm.io/gorm"
+)
+
+func (u *usecase) Get(ctx context.Context, req ucModel.ArticleGetRequest) (ucModel.ArticleGetResponse, error) <span class="cov8" title="1">{
+        var (
+                response ucModel.ArticleGetResponse
+                orm      = u.resource.Postgresql.DB
+        )
+
+        article, err := u.outbound.Repository.Articles.Get(ctx, orm, req.ToObModel())
+        if err != nil </span><span class="cov8" title="1">{
+                if err == gorm.ErrRecordNotFound </span><span class="cov8" title="1">{
+                        return ucModel.ArticleGetResponse{}, pkgErr.ErrArticleNotFound
+                }</span>
+                <span class="cov8" title="1">u.resource.Logger.Errorf("[Get] usecase article get error: %s", err.Error())
+                return ucModel.ArticleGetResponse{}, err</span>
+        }
+
+        <span class="cov8" title="1">response = ucModel.ToArticleGetResponse(article)
+        return response, nil</span>
+}
+
+func (u *usecase) GetAll(ctx context.Context, req ucModel.ArticleGetListRequest) (ucModel.ArticleListResponse, error) <span class="cov8" title="1">{
+        var (
+                response ucModel.ArticleListResponse
+                orm      = u.resource.Postgresql.DB
+        )
+
+        // Set default limit if not provided
+        if req.Limit == 0 </span><span class="cov8" title="1">{
+                req.Limit = 10
+        }</span>
+
+        <span class="cov8" title="1">articles, err := u.outbound.Repository.Articles.GetAll(ctx, orm, req.Limit, req.Offset)
+        if err != nil </span><span class="cov8" title="1">{
+                u.resource.Logger.Errorf("[GetAll] usecase article get all error: %s", err.Error())
+                return ucModel.ArticleListResponse{}, err
+        }</span>
+
+        <span class="cov8" title="1">response = ucModel.ToArticleListResponse(articles)
+        return response, nil</span>
+}
+
+func (u *usecase) GetByAuthor(ctx context.Context, req ucModel.ArticleGetListRequest) (ucModel.ArticleListResponse, error) <span class="cov8" title="1">{
+        var (
+                response ucModel.ArticleListResponse
+                orm      = u.resource.Postgresql.DB
+        )
+
+        // Set default limit if not provided
+        if req.Limit == 0 </span><span class="cov8" title="1">{
+                req.Limit = 10
+        }</span>
+
+        // Check if author exists (using user model for query)
+        <span class="cov8" title="1">_, err := u.outbound.Repository.Users.Get(ctx, orm, obModel.Users{ID: req.AuthorID})
+        if err != nil </span><span class="cov8" title="1">{
+                u.resource.Logger.Errorf("[GetByAuthor] usecase article get by author get user error: %s", err.Error())
+                if errors.Is(err, gorm.ErrRecordNotFound) </span><span class="cov8" title="1">{
+                        return ucModel.ArticleListResponse{}, pkgErr.ErrUserNotFound
+                }</span>
+                <span class="cov8" title="1">return ucModel.ArticleListResponse{}, err</span>
+        }
+
+        <span class="cov8" title="1">articles, err := u.outbound.Repository.Articles.GetByAuthor(ctx, orm, req.AuthorID, req.Limit, req.Offset)
+        if err != nil </span><span class="cov8" title="1">{
+                u.resource.Logger.Errorf("[GetByAuthor] usecase article get by author error: %s", err.Error())
+                return ucModel.ArticleListResponse{}, err
+        }</span>
+
+        <span class="cov8" title="1">response = ucModel.ToArticleListResponse(articles)
+        return response, nil</span>
+}
+
+type IGet interface {
+        Get(ctx context.Context, req ucModel.ArticleGetRequest) (ucModel.ArticleGetResponse, error)
+        GetAll(ctx context.Context, req ucModel.ArticleGetListRequest) (ucModel.ArticleListResponse, error)
+        GetByAuthor(ctx context.Context, req ucModel.ArticleGetListRequest) (ucModel.ArticleListResponse, error)
+}
+</pre>
+		
+		<pre class="file" id="file3" style="display: none">// Code generated by MockGen. DO NOT EDIT.
+// Source: internal/usecase/articles/usecase.go
+//
+// Generated by this command:
+//
+//        mockgen -source=internal/usecase/articles/usecase.go -destination=internal/usecase/articles/mock/mock.go -package=mock
+//
+
+// Package mock is a generated GoMock package.
+package mock
+
+import (
+        context "context"
+        reflect "reflect"
+
+        article "github.com/asnur/majoo-technical-test/internal/usecase/model/article"
+        gomock "go.uber.org/mock/gomock"
+)
+
+// MockUsecase is a mock of Usecase interface.
+type MockUsecase struct {
+        ctrl     *gomock.Controller
+        recorder *MockUsecaseMockRecorder
+        isgomock struct{}
+}
+
+// MockUsecaseMockRecorder is the mock recorder for MockUsecase.
+type MockUsecaseMockRecorder struct {
+        mock *MockUsecase
+}
+
+// NewMockUsecase creates a new mock instance.
+func NewMockUsecase(ctrl *gomock.Controller) *MockUsecase <span class="cov0" title="0">{
+        mock := &amp;MockUsecase{ctrl: ctrl}
+        mock.recorder = &amp;MockUsecaseMockRecorder{mock}
+        return mock
+}</span>
+
+// EXPECT returns an object that allows the caller to indicate expected use.
+func (m *MockUsecase) EXPECT() *MockUsecaseMockRecorder <span class="cov0" title="0">{
+        return m.recorder
+}</span>
+
+// Create mocks base method.
+func (m *MockUsecase) Create(ctx context.Context, req article.ArticleCreateRequest) (article.ArticleCreateResponse, error) <span class="cov0" title="0">{
+        m.ctrl.T.Helper()
+        ret := m.ctrl.Call(m, "Create", ctx, req)
+        ret0, _ := ret[0].(article.ArticleCreateResponse)
+        ret1, _ := ret[1].(error)
+        return ret0, ret1
+}</span>
+
+// Create indicates an expected call of Create.
+func (mr *MockUsecaseMockRecorder) Create(ctx, req any) *gomock.Call <span class="cov0" title="0">{
+        mr.mock.ctrl.T.Helper()
+        return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "Create", reflect.TypeOf((*MockUsecase)(nil).Create), ctx, req)
+}</span>
+
+// Delete mocks base method.
+func (m *MockUsecase) Delete(ctx context.Context, req article.ArticleDeleteRequest) (article.ArticleDeleteResponse, error) <span class="cov0" title="0">{
+        m.ctrl.T.Helper()
+        ret := m.ctrl.Call(m, "Delete", ctx, req)
+        ret0, _ := ret[0].(article.ArticleDeleteResponse)
+        ret1, _ := ret[1].(error)
+        return ret0, ret1
+}</span>
+
+// Delete indicates an expected call of Delete.
+func (mr *MockUsecaseMockRecorder) Delete(ctx, req any) *gomock.Call <span class="cov0" title="0">{
+        mr.mock.ctrl.T.Helper()
+        return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "Delete", reflect.TypeOf((*MockUsecase)(nil).Delete), ctx, req)
+}</span>
+
+// Get mocks base method.
+func (m *MockUsecase) Get(ctx context.Context, req article.ArticleGetRequest) (article.ArticleGetResponse, error) <span class="cov0" title="0">{
+        m.ctrl.T.Helper()
+        ret := m.ctrl.Call(m, "Get", ctx, req)
+        ret0, _ := ret[0].(article.ArticleGetResponse)
+        ret1, _ := ret[1].(error)
+        return ret0, ret1
+}</span>
+
+// Get indicates an expected call of Get.
+func (mr *MockUsecaseMockRecorder) Get(ctx, req any) *gomock.Call <span class="cov0" title="0">{
+        mr.mock.ctrl.T.Helper()
+        return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "Get", reflect.TypeOf((*MockUsecase)(nil).Get), ctx, req)
+}</span>
+
+// GetAll mocks base method.
+func (m *MockUsecase) GetAll(ctx context.Context, req article.ArticleGetListRequest) (article.ArticleListResponse, error) <span class="cov0" title="0">{
+        m.ctrl.T.Helper()
+        ret := m.ctrl.Call(m, "GetAll", ctx, req)
+        ret0, _ := ret[0].(article.ArticleListResponse)
+        ret1, _ := ret[1].(error)
+        return ret0, ret1
+}</span>
+
+// GetAll indicates an expected call of GetAll.
+func (mr *MockUsecaseMockRecorder) GetAll(ctx, req any) *gomock.Call <span class="cov0" title="0">{
+        mr.mock.ctrl.T.Helper()
+        return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "GetAll", reflect.TypeOf((*MockUsecase)(nil).GetAll), ctx, req)
+}</span>
+
+// GetByAuthor mocks base method.
+func (m *MockUsecase) GetByAuthor(ctx context.Context, req article.ArticleGetListRequest) (article.ArticleListResponse, error) <span class="cov0" title="0">{
+        m.ctrl.T.Helper()
+        ret := m.ctrl.Call(m, "GetByAuthor", ctx, req)
+        ret0, _ := ret[0].(article.ArticleListResponse)
+        ret1, _ := ret[1].(error)
+        return ret0, ret1
+}</span>
+
+// GetByAuthor indicates an expected call of GetByAuthor.
+func (mr *MockUsecaseMockRecorder) GetByAuthor(ctx, req any) *gomock.Call <span class="cov0" title="0">{
+        mr.mock.ctrl.T.Helper()
+        return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "GetByAuthor", reflect.TypeOf((*MockUsecase)(nil).GetByAuthor), ctx, req)
+}</span>
+
+// Update mocks base method.
+func (m *MockUsecase) Update(ctx context.Context, req article.ArticleUpdateRequest) (article.ArticleUpdateResponse, error) <span class="cov0" title="0">{
+        m.ctrl.T.Helper()
+        ret := m.ctrl.Call(m, "Update", ctx, req)
+        ret0, _ := ret[0].(article.ArticleUpdateResponse)
+        ret1, _ := ret[1].(error)
+        return ret0, ret1
+}</span>
+
+// Update indicates an expected call of Update.
+func (mr *MockUsecaseMockRecorder) Update(ctx, req any) *gomock.Call <span class="cov0" title="0">{
+        mr.mock.ctrl.T.Helper()
+        return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "Update", reflect.TypeOf((*MockUsecase)(nil).Update), ctx, req)
+}</span>
+</pre>
+		
+		<pre class="file" id="file4" style="display: none">package articles
+
+import (
+        "context"
+        "errors"
+
+        obModel "github.com/asnur/majoo-technical-test/internal/outbound/model"
+        ucModel "github.com/asnur/majoo-technical-test/internal/usecase/model/article"
+        pkgErr "github.com/asnur/majoo-technical-test/pkg/errors"
+        "gorm.io/gorm"
+)
+
+func (u *usecase) Update(ctx context.Context, req ucModel.ArticleUpdateRequest) (ucModel.ArticleUpdateResponse, error) <span class="cov8" title="1">{
+        var (
+                response ucModel.ArticleUpdateResponse
+                orm      = u.resource.Postgresql.DB
+        )
+
+        // Check if article exists
+        articleExist, err := u.outbound.Repository.Articles.Get(ctx, orm, obModel.Articles{ID: req.ID})
+        if err != nil </span><span class="cov8" title="1">{
+                u.resource.Logger.Errorf("[Update] usecase article update get error: %s", err.Error())
+                if errors.Is(err, gorm.ErrRecordNotFound) </span><span class="cov8" title="1">{
+                        return response, pkgErr.ErrArticleNotFound
+                }</span>
+                <span class="cov8" title="1">return response, err</span>
+        }
+
+        <span class="cov8" title="1">if req.Content != "" </span><span class="cov8" title="1">{
+                articleExist.Content = req.Content
+        }</span>
+
+        <span class="cov8" title="1">if req.Title != "" </span><span class="cov8" title="1">{
+                articleExist.Title = req.Title
+        }</span>
+
+        <span class="cov8" title="1">if len(req.Tags) &gt; 0 </span><span class="cov8" title="1">{
+                // append tags
+                var tags []obModel.Tags
+                for _, tagName := range req.Tags </span><span class="cov8" title="1">{
+                        tags = append(tags, obModel.Tags{
+                                Name: tagName,
+                        })
+                }</span>
+                <span class="cov8" title="1">articleExist.Tags = tags</span>
+        }
+
+        // Update article
+        <span class="cov8" title="1">article, err := u.outbound.Repository.Articles.Update(ctx, orm, req.ID, *articleExist)
+        if err != nil </span><span class="cov8" title="1">{
+                u.resource.Logger.Errorf("[Update] usecase article update error: %s", err.Error())
+                if errors.Is(err, gorm.ErrRecordNotFound) </span><span class="cov8" title="1">{
+                        return response, pkgErr.ErrArticleNotFound
+                }</span>
+                <span class="cov8" title="1">return response, err</span>
+        }
+
+        <span class="cov8" title="1">response = ucModel.ToArticleUpdateResponse(article)
+        return response, nil</span>
+}
+
+type IUpdate interface {
+        Update(ctx context.Context, req ucModel.ArticleUpdateRequest) (ucModel.ArticleUpdateResponse, error)
+}
+</pre>
+		
+		<pre class="file" id="file5" style="display: none">package articles
+
+import (
+        "github.com/asnur/majoo-technical-test/internal/outbound"
+        "github.com/asnur/majoo-technical-test/pkg/resource"
+        "go.uber.org/dig"
+)
+
+type (
+        Usecase interface {
+                ICreate
+                IGet
+                IUpdate
+                IDelete
+        }
+
+        usecase struct {
+                dig.In
+
+                outbound outbound.Outbound
+                resource resource.Resource
+        }
+)
+
+func New(outbound outbound.Outbound, resource resource.Resource) Usecase <span class="cov8" title="1">{
+        return &amp;usecase{
+                outbound: outbound,
+                resource: resource,
+        }
+}</span>
+</pre>
+		
+		<pre class="file" id="file6" style="display: none">package usecase
+
+import (
+        "fmt"
+
+        "github.com/asnur/majoo-technical-test/internal/usecase/articles"
+        "github.com/asnur/majoo-technical-test/internal/usecase/shared"
+        "github.com/asnur/majoo-technical-test/internal/usecase/token"
+        "github.com/asnur/majoo-technical-test/internal/usecase/users"
+        "go.uber.org/dig"
+)
+
+type (
+        Usecase struct {
+                dig.In
+
+                Articles articles.Usecase
+                User     users.Usecase
+                Shared   shared.Usecase
+                Token    token.Usecase
+        }
+)
+
+func Register(container *dig.Container) error <span class="cov0" title="0">{
+        if err := container.Provide(articles.New); err != nil </span><span class="cov0" title="0">{
+                return fmt.Errorf("[DI] failed to register articles usecase: %s", err)
+        }</span>
+
+        <span class="cov0" title="0">if err := container.Provide(users.New); err != nil </span><span class="cov0" title="0">{
+                return fmt.Errorf("[DI] failed to register users usecase: %s", err)
+        }</span>
+
+        <span class="cov0" title="0">if err := container.Provide(shared.New); err != nil </span><span class="cov0" title="0">{
+                return fmt.Errorf("[DI] failed to register shared usecase: %s", err)
+        }</span>
+
+        <span class="cov0" title="0">if err := container.Provide(token.New); err != nil </span><span class="cov0" title="0">{
+                return fmt.Errorf("[DI] failed to register token usecase: %s", err)
+        }</span>
+
+        <span class="cov0" title="0">return nil</span>
+}
+</pre>
+		
+		<pre class="file" id="file7" style="display: none">package article
+
+import (
+        obModel "github.com/asnur/majoo-technical-test/internal/outbound/model"
+)
+
+type (
+        ArticleCreateRequest struct {
+                Title    string   `json:"title"`
+                Content  string   `json:"content"`
+                AuthorID int64    `json:"author_id"`
+                Tags     []string `json:"tags"`
+        }
+
+        ArticleCreateResponse struct {
+                ID       int64    `json:"id"`
+                Title    string   `json:"title"`
+                Content  string   `json:"content"`
+                AuthorID int64    `json:"author_id"`
+                Author   string   `json:"author"`
+                Tags     []string `json:"tags"`
+        }
+)
+
+func (r *ArticleCreateRequest) ToObModel() obModel.Articles <span class="cov0" title="0">{
+        article := obModel.Articles{
+                Title:    r.Title,
+                Content:  r.Content,
+                AuthorID: r.AuthorID,
+        }
+
+        // Convert tags
+        for _, tagName := range r.Tags </span><span class="cov0" title="0">{
+                article.Tags = append(article.Tags, obModel.Tags{
+                        Name: tagName,
+                })
+        }</span>
+
+        <span class="cov0" title="0">return article</span>
+}
+
+func (r *ArticleCreateRequest) ToObModelUsers() obModel.Users <span class="cov0" title="0">{
+        user := obModel.Users{
+                ID: r.AuthorID,
+        }
+        return user
+}</span>
+
+func ToArticleCreateResponse(article *obModel.Articles) ArticleCreateResponse <span class="cov0" title="0">{
+        response := ArticleCreateResponse{
+                ID:       article.ID,
+                Title:    article.Title,
+                Content:  article.Content,
+                AuthorID: article.AuthorID,
+                Author:   article.Author.Username,
+        }
+
+        // Convert tags
+        for _, tag := range article.Tags </span><span class="cov0" title="0">{
+                response.Tags = append(response.Tags, tag.Name)
+        }</span>
+
+        <span class="cov0" title="0">return response</span>
+}
+</pre>
+		
+		<pre class="file" id="file8" style="display: none">package article
+
+import (
+        obModel "github.com/asnur/majoo-technical-test/internal/outbound/model"
+)
+
+type (
+        ArticleDeleteRequest struct {
+                ID int64 `json:"id"`
+        }
+
+        ArticleDeleteResponse struct {
+                Message string `json:"message"`
+                ID      int64  `json:"id"`
+        }
+)
+
+func (r *ArticleDeleteRequest) ToObModel() obModel.Articles <span class="cov0" title="0">{
+        return obModel.Articles{
+                ID: r.ID,
+        }
+}</span>
+
+func ToArticleDeleteResponse(id int64) ArticleDeleteResponse <span class="cov0" title="0">{
+        return ArticleDeleteResponse{
+                Message: "Article deleted successfully",
+                ID:      id,
+        }
+}</span>
+</pre>
+		
+		<pre class="file" id="file9" style="display: none">package article
+
+import (
+        obModel "github.com/asnur/majoo-technical-test/internal/outbound/model"
+)
+
+type (
+        ArticleGetRequest struct {
+                ID       int64
+                AuthorID int64
+        }
+
+        ArticleGetListRequest struct {
+                AuthorID int64
+                Limit    int
+                Offset   int
+        }
+
+        ArticleGetResponse struct {
+                ID       int64    `json:"id"`
+                Title    string   `json:"title"`
+                Content  string   `json:"content"`
+                AuthorID int64    `json:"author_id"`
+                Author   string   `json:"author"`
+                Tags     []string `json:"tags"`
+        }
+
+        ArticleListResponse struct {
+                Articles []ArticleGetResponse `json:"articles"`
+                Total    int                  `json:"total"`
+        }
+)
+
+func (r *ArticleGetRequest) ToObModel() obModel.Articles <span class="cov0" title="0">{
+        article := obModel.Articles{
+                ID: r.ID,
+        }
+        return article
+}</span>
+
+func ToArticleGetResponse(article *obModel.Articles) ArticleGetResponse <span class="cov0" title="0">{
+        response := ArticleGetResponse{
+                ID:       article.ID,
+                Title:    article.Title,
+                Content:  article.Content,
+                AuthorID: article.AuthorID,
+                Author:   article.Author.Username,
+        }
+
+        // Convert tags
+        for _, tag := range article.Tags </span><span class="cov0" title="0">{
+                response.Tags = append(response.Tags, tag.Name)
+        }</span>
+
+        <span class="cov0" title="0">return response</span>
+}
+
+func ToArticleListResponse(articles []obModel.Articles) ArticleListResponse <span class="cov0" title="0">{
+        var response ArticleListResponse
+
+        for _, article := range articles </span><span class="cov0" title="0">{
+                response.Articles = append(response.Articles, ToArticleGetResponse(&amp;article))
+        }</span>
+
+        <span class="cov0" title="0">response.Total = len(response.Articles)
+        return response</span>
+}
+</pre>
+		
+		<pre class="file" id="file10" style="display: none">package article
+
+import (
+        obModel "github.com/asnur/majoo-technical-test/internal/outbound/model"
+)
+
+type (
+        ArticleUpdateRequest struct {
+                ID      int64    `path:"id" `
+                Title   string   `json:"title"`
+                Content string   `json:"content"`
+                Tags    []string `json:"tags"`
+        }
+
+        ArticleUpdateResponse struct {
+                ID       int64    `json:"id"`
+                Title    string   `json:"title"`
+                Content  string   `json:"content"`
+                AuthorID int64    `json:"author_id"`
+                Author   string   `json:"author"`
+                Tags     []string `json:"tags"`
+        }
+)
+
+func (r *ArticleUpdateRequest) ToObModel() obModel.Articles <span class="cov0" title="0">{
+        article := obModel.Articles{
+                Title:   r.Title,
+                Content: r.Content,
+        }
+
+        // Convert tags
+        for _, tagName := range r.Tags </span><span class="cov0" title="0">{
+                article.Tags = append(article.Tags, obModel.Tags{
+                        Name: tagName,
+                })
+        }</span>
+
+        <span class="cov0" title="0">return article</span>
+}
+
+func ToArticleUpdateResponse(article *obModel.Articles) ArticleUpdateResponse <span class="cov0" title="0">{
+        response := ArticleUpdateResponse{
+                ID:       article.ID,
+                Title:    article.Title,
+                Content:  article.Content,
+                AuthorID: article.AuthorID,
+                Author:   article.Author.Username,
+        }
+
+        // Convert tags
+        for _, tag := range article.Tags </span><span class="cov0" title="0">{
+                response.Tags = append(response.Tags, tag.Name)
+        }</span>
+
+        <span class="cov0" title="0">return response</span>
+}
+</pre>
+		
+		<pre class="file" id="file11" style="display: none">package user
+
+import (
+        obModel "github.com/asnur/majoo-technical-test/internal/outbound/model"
+)
+
+type (
+        UserLoginRequest struct {
+                Email    string `json:"email"`
+                Password string `json:"password"`
+        }
+
+        UserLoginResponse struct {
+                AccessToken  string `json:"access_token"`
+                RefreshToken string `json:"refresh_token"`
+        }
+)
+
+func (u *UserLoginRequest) ToObModel() obModel.Users <span class="cov0" title="0">{
+        return obModel.Users{
+                Email: u.Email,
+        }
+}</span>
+</pre>
+		
+		<pre class="file" id="file12" style="display: none">package user
+
+import (
+        obModel "github.com/asnur/majoo-technical-test/internal/outbound/model"
+)
+
+type (
+        UserRegisterRequest struct {
+                Username string `json:"username"`
+                Email    string `json:"email"`
+                Password string `json:"password"`
+        }
+
+        UserRegisterResponse struct {
+                ID int64 `json:"id"`
+        }
+)
+
+func (r *UserRegisterRequest) ToModel() obModel.Users <span class="cov0" title="0">{
+        return obModel.Users{
+                Username: r.Username,
+                Email:    r.Email,
+                Password: r.Password,
+        }
+}</span>
+</pre>
+		
+		<pre class="file" id="file13" style="display: none">package shared
+
+import "golang.org/x/crypto/bcrypt"
+
+func (u *usecase) EncryptPassword(password string) (string, error) <span class="cov0" title="0">{
+        hashedPassword, err := bcrypt.GenerateFromPassword([]byte(password), bcrypt.DefaultCost)
+        if err != nil </span><span class="cov0" title="0">{
+                u.resource.Logger.Errorf("[EncryptPassword] failed to encrypt password: %s", err)
+                return "", err
+        }</span>
+
+        <span class="cov0" title="0">return string(hashedPassword), nil</span>
+}
+
+type IEncryptPassword interface {
+        EncryptPassword(password string) (string, error)
+}
+</pre>
+		
+		<pre class="file" id="file14" style="display: none">// Code generated by MockGen. DO NOT EDIT.
+// Source: internal/usecase/shared/usecase.go
+//
+// Generated by this command:
+//
+//        mockgen -source=internal/usecase/shared/usecase.go -destination=internal/usecase/shared/mock/mock.go -package=mock
+//
+
+// Package mock is a generated GoMock package.
+package mock
+
+import (
+        context "context"
+        reflect "reflect"
+
+        token "github.com/asnur/majoo-technical-test/internal/usecase/model/token"
+        gomock "go.uber.org/mock/gomock"
+)
+
+// MockUsecase is a mock of Usecase interface.
+type MockUsecase struct {
+        ctrl     *gomock.Controller
+        recorder *MockUsecaseMockRecorder
+        isgomock struct{}
+}
+
+// MockUsecaseMockRecorder is the mock recorder for MockUsecase.
+type MockUsecaseMockRecorder struct {
+        mock *MockUsecase
+}
+
+// NewMockUsecase creates a new mock instance.
+func NewMockUsecase(ctrl *gomock.Controller) *MockUsecase <span class="cov0" title="0">{
+        mock := &amp;MockUsecase{ctrl: ctrl}
+        mock.recorder = &amp;MockUsecaseMockRecorder{mock}
+        return mock
+}</span>
+
+// EXPECT returns an object that allows the caller to indicate expected use.
+func (m *MockUsecase) EXPECT() *MockUsecaseMockRecorder <span class="cov0" title="0">{
+        return m.recorder
+}</span>
+
+// EncryptPassword mocks base method.
+func (m *MockUsecase) EncryptPassword(password string) (string, error) <span class="cov0" title="0">{
+        m.ctrl.T.Helper()
+        ret := m.ctrl.Call(m, "EncryptPassword", password)
+        ret0, _ := ret[0].(string)
+        ret1, _ := ret[1].(error)
+        return ret0, ret1
+}</span>
+
+// EncryptPassword indicates an expected call of EncryptPassword.
+func (mr *MockUsecaseMockRecorder) EncryptPassword(password any) *gomock.Call <span class="cov0" title="0">{
+        mr.mock.ctrl.T.Helper()
+        return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "EncryptPassword", reflect.TypeOf((*MockUsecase)(nil).EncryptPassword), password)
+}</span>
+
+// ValidatePassword mocks base method.
+func (m *MockUsecase) ValidatePassword(hashedPassword, password string) bool <span class="cov0" title="0">{
+        m.ctrl.T.Helper()
+        ret := m.ctrl.Call(m, "ValidatePassword", hashedPassword, password)
+        ret0, _ := ret[0].(bool)
+        return ret0
+}</span>
+
+// ValidatePassword indicates an expected call of ValidatePassword.
+func (mr *MockUsecaseMockRecorder) ValidatePassword(hashedPassword, password any) *gomock.Call <span class="cov0" title="0">{
+        mr.mock.ctrl.T.Helper()
+        return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "ValidatePassword", reflect.TypeOf((*MockUsecase)(nil).ValidatePassword), hashedPassword, password)
+}</span>
+
+// ValidateTokenAndGetClaims mocks base method.
+func (m *MockUsecase) ValidateTokenAndGetClaims(ctx context.Context, arg1 string) (*token.AccessToken, error) <span class="cov0" title="0">{
+        m.ctrl.T.Helper()
+        ret := m.ctrl.Call(m, "ValidateTokenAndGetClaims", ctx, arg1)
+        ret0, _ := ret[0].(*token.AccessToken)
+        ret1, _ := ret[1].(error)
+        return ret0, ret1
+}</span>
+
+// ValidateTokenAndGetClaims indicates an expected call of ValidateTokenAndGetClaims.
+func (mr *MockUsecaseMockRecorder) ValidateTokenAndGetClaims(ctx, arg1 any) *gomock.Call <span class="cov0" title="0">{
+        mr.mock.ctrl.T.Helper()
+        return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "ValidateTokenAndGetClaims", reflect.TypeOf((*MockUsecase)(nil).ValidateTokenAndGetClaims), ctx, arg1)
+}</span>
+</pre>
+		
+		<pre class="file" id="file15" style="display: none">package shared
+
+import (
+        "github.com/asnur/majoo-technical-test/pkg/resource"
+        "go.uber.org/dig"
+)
+
+type (
+        Usecase interface {
+                IEncryptPassword
+                IValidatePassword
+                IValidateToken
+        }
+
+        usecase struct {
+                dig.In
+
+                resource resource.Resource
+        }
+)
+
+func New(resource resource.Resource) Usecase <span class="cov0" title="0">{
+        return &amp;usecase{
+                resource: resource,
+        }
+}</span>
+</pre>
+		
+		<pre class="file" id="file16" style="display: none">package shared
+
+import "golang.org/x/crypto/bcrypt"
+
+func (u *usecase) ValidatePassword(hashedPassword, password string) bool <span class="cov0" title="0">{
+        err := bcrypt.CompareHashAndPassword([]byte(hashedPassword), []byte(password))
+        if err != nil </span><span class="cov0" title="0">{
+                u.resource.Logger.Errorf("[ValidatePassword] password validation failed: %s", err)
+                return false
+        }</span>
+
+        <span class="cov0" title="0">return true</span>
+}
+
+type IValidatePassword interface {
+        ValidatePassword(hashedPassword, password string) bool
+}
+</pre>
+		
+		<pre class="file" id="file17" style="display: none">package shared
+
+import (
+        "context"
+        "errors"
+        "fmt"
+
+        ucModel "github.com/asnur/majoo-technical-test/internal/usecase/model/token"
+        "github.com/golang-jwt/jwt/v5"
+)
+
+func (u *usecase) ValidateTokenAndGetClaims(ctx context.Context, token string) (*ucModel.AccessToken, error) <span class="cov0" title="0">{
+        // Parse and validate the JWT token
+        jwtToken, err := jwt.ParseWithClaims(token, &amp;ucModel.AccessToken{}, func(token *jwt.Token) (interface{}, error) </span><span class="cov0" title="0">{
+                // Validate the signing method
+                if _, ok := token.Method.(*jwt.SigningMethodRSA); !ok </span><span class="cov0" title="0">{
+                        return nil, fmt.Errorf("unexpected signing method: %v", token.Header["alg"])
+                }</span>
+
+                // Check if the key ID matches
+                <span class="cov0" title="0">if kid, ok := token.Header["kid"].(string); ok </span><span class="cov0" title="0">{
+                        if kid != u.resource.TokenConfig.KeyId </span><span class="cov0" title="0">{
+                                return nil, fmt.Errorf("invalid key ID: %v", kid)
+                        }</span>
+                } else<span class="cov0" title="0"> {
+                        return nil, fmt.Errorf("missing key ID in token header")
+                }</span>
+
+                <span class="cov0" title="0">return u.resource.Jwt.RsaPublicKey, nil</span>
+        })
+
+        <span class="cov0" title="0">if err != nil </span><span class="cov0" title="0">{
+                u.resource.Logger.WithContext(ctx).Errorf("Error parsing token: %v", err)
+                return nil, fmt.Errorf("invalid token: %w", err)
+        }</span>
+
+        // Check if token is valid
+        <span class="cov0" title="0">if !jwtToken.Valid </span><span class="cov0" title="0">{
+                u.resource.Logger.WithContext(ctx).Error("Token is not valid")
+                return nil, errors.New("token is not valid")
+        }</span>
+
+        // Extract claims
+        <span class="cov0" title="0">claims, ok := jwtToken.Claims.(*ucModel.AccessToken)
+        if !ok </span><span class="cov0" title="0">{
+                u.resource.Logger.WithContext(ctx).Error("Invalid token claims")
+                return nil, errors.New("invalid token claims")
+        }</span>
+
+        // Validate issuer
+        <span class="cov0" title="0">if claims.Issuer != u.resource.TokenConfig.Issuer </span><span class="cov0" title="0">{
+                u.resource.Logger.WithContext(ctx).Errorf("Invalid issuer: %v", claims.Issuer)
+                return nil, fmt.Errorf("invalid issuer: %v", claims.Issuer)
+        }</span>
+
+        // Validate audience
+        <span class="cov0" title="0">if len(claims.Audience) == 0 </span><span class="cov0" title="0">{
+                u.resource.Logger.WithContext(ctx).Error("Token has no audience")
+                return nil, errors.New("token has no audience")
+        }</span>
+
+        <span class="cov0" title="0">validAudience := false
+        for _, tokenAud := range claims.Audience </span><span class="cov0" title="0">{
+                for _, configAud := range u.resource.TokenConfig.Audiences </span><span class="cov0" title="0">{
+                        if tokenAud == configAud </span><span class="cov0" title="0">{
+                                validAudience = true
+                                break</span>
+                        }
+                }
+                <span class="cov0" title="0">if validAudience </span><span class="cov0" title="0">{
+                        break</span>
+                }
+        }
+
+        <span class="cov0" title="0">if !validAudience </span><span class="cov0" title="0">{
+                u.resource.Logger.WithContext(ctx).Errorf("Invalid audience: %v", claims.Audience)
+                return nil, fmt.Errorf("invalid audience: %v", claims.Audience)
+        }</span>
+
+        <span class="cov0" title="0">u.resource.Logger.WithContext(ctx).Infof("Token validated successfully for user: %d", claims.Data.UserId)
+
+        return claims, nil</span>
+}
+
+type IValidateToken interface {
+        ValidateTokenAndGetClaims(ctx context.Context, token string) (*ucModel.AccessToken, error)
+}
+</pre>
+		
+		<pre class="file" id="file18" style="display: none">package token
+
+import (
+        "context"
+        "fmt"
+        "time"
+
+        ucModel "github.com/asnur/majoo-technical-test/internal/usecase/model/token"
+        "github.com/golang-jwt/jwt/v5"
+        "github.com/google/uuid"
+        "golang.org/x/oauth2"
+)
+
+func (u *usecase) AuthToken(ctx context.Context, req ucModel.AuthTokenRequest) (ucModel.AuthTokenResponse, error) <span class="cov8" title="1">{
+
+        var (
+                response ucModel.AuthTokenResponse
+        )
+        accessTokenStr, accessToken, err := u.generateAccessToken(req)
+        if err != nil </span><span class="cov0" title="0">{
+                u.resource.Logger.WithContext(ctx).Error(fmt.Sprintf("[usecase.token.AuthToken] - Error generate access token: %v", err))
+                return response, err
+        }</span>
+
+        <span class="cov8" title="1">refreshTokenStr, err := u.generateRefreshToken(*accessToken)
+        if err != nil </span><span class="cov0" title="0">{
+                u.resource.Logger.WithContext(ctx).Error(fmt.Sprintf("[usecase.token.AuthToken] - Error generate refresh token: %v", err))
+                return response, err
+        }</span>
+
+        <span class="cov8" title="1">response = ucModel.AuthTokenResponse{
+                Token: oauth2.Token{
+                        AccessToken:  accessTokenStr,
+                        RefreshToken: refreshTokenStr,
+                        TokenType:    "Bearer",
+                        Expiry:       accessToken.ExpiresAt.Time,
+                },
+        }
+
+        return response, nil</span>
+
+}
+
+func (t *usecase) generateAccessToken(req ucModel.AuthTokenRequest) (string, *ucModel.AccessToken, error) <span class="cov8" title="1">{
+        timeNow := time.Now()
+        accessToken := ucModel.AccessToken{
+                RegisteredClaims: jwt.RegisteredClaims{
+                        ID:        uuid.New().String(),
+                        ExpiresAt: jwt.NewNumericDate(timeNow.Add(t.resource.TokenConfig.AccessValidFor)),
+                        IssuedAt:  jwt.NewNumericDate(timeNow.Add(t.resource.TokenConfig.IatLeeway * -1)),
+                        Issuer:    t.resource.TokenConfig.Issuer,
+                        Audience:  jwt.ClaimStrings(t.resource.TokenConfig.Audiences),
+                        Subject:   fmt.Sprintf("%d", req.UserId),
+                },
+                Data: ucModel.AccessTokenClaimData{
+                        UserId: req.UserId,
+                },
+        }
+
+        jwtToken := jwt.NewWithClaims(jwt.SigningMethodRS256, accessToken)
+        jwtToken.Header["kid"] = t.resource.TokenConfig.KeyId
+        accessTokenString, err := jwtToken.SignedString(t.resource.Jwt.RsaPrivateKey)
+        if err != nil </span><span class="cov0" title="0">{
+                return "", nil, err
+        }</span>
+
+        <span class="cov8" title="1">return accessTokenString, &amp;accessToken, nil</span>
+}
+
+func (s *usecase) generateRefreshToken(accessToken ucModel.AccessToken) (string, error) <span class="cov8" title="1">{
+        timeNow := time.Now()
+        refreshToken := ucModel.RefreshToken{
+                RegisteredClaims: jwt.RegisteredClaims{
+                        ID:        uuid.New().String(),
+                        ExpiresAt: jwt.NewNumericDate(timeNow.Add(s.resource.TokenConfig.RefreshValidFor)),
+                        IssuedAt:  jwt.NewNumericDate(timeNow.Add(s.resource.TokenConfig.IatLeeway * -1)),
+                        Issuer:    accessToken.Issuer,
+                        Audience:  jwt.ClaimStrings(accessToken.Audience),
+                        Subject:   accessToken.Subject,
+                },
+                Data: ucModel.RefreshTokenClaimData{
+                        AccessTokenId: accessToken.ID,
+                },
+        }
+
+        jwtToken := jwt.NewWithClaims(jwt.SigningMethodRS256, refreshToken)
+        refreshTokenString, err := jwtToken.SignedString(s.resource.Jwt.RsaPrivateKey)
+        if err != nil </span><span class="cov0" title="0">{
+                return "", err
+        }</span>
+
+        <span class="cov8" title="1">return refreshTokenString, nil</span>
+}
+
+type IAuthToken interface {
+        AuthToken(ctx context.Context, req ucModel.AuthTokenRequest) (ucModel.AuthTokenResponse, error)
+}
+</pre>
+		
+		<pre class="file" id="file19" style="display: none">// Code generated by MockGen. DO NOT EDIT.
+// Source: internal/usecase/token/usecase.go
+//
+// Generated by this command:
+//
+//        mockgen -source=internal/usecase/token/usecase.go -destination=internal/usecase/token/mock/mock.go -package=mock
+//
+
+// Package mock is a generated GoMock package.
+package mock
+
+import (
+        context "context"
+        reflect "reflect"
+
+        token "github.com/asnur/majoo-technical-test/internal/usecase/model/token"
+        gomock "go.uber.org/mock/gomock"
+)
+
+// MockUsecase is a mock of Usecase interface.
+type MockUsecase struct {
+        ctrl     *gomock.Controller
+        recorder *MockUsecaseMockRecorder
+        isgomock struct{}
+}
+
+// MockUsecaseMockRecorder is the mock recorder for MockUsecase.
+type MockUsecaseMockRecorder struct {
+        mock *MockUsecase
+}
+
+// NewMockUsecase creates a new mock instance.
+func NewMockUsecase(ctrl *gomock.Controller) *MockUsecase <span class="cov0" title="0">{
+        mock := &amp;MockUsecase{ctrl: ctrl}
+        mock.recorder = &amp;MockUsecaseMockRecorder{mock}
+        return mock
+}</span>
+
+// EXPECT returns an object that allows the caller to indicate expected use.
+func (m *MockUsecase) EXPECT() *MockUsecaseMockRecorder <span class="cov0" title="0">{
+        return m.recorder
+}</span>
+
+// AuthToken mocks base method.
+func (m *MockUsecase) AuthToken(ctx context.Context, req token.AuthTokenRequest) (token.AuthTokenResponse, error) <span class="cov0" title="0">{
+        m.ctrl.T.Helper()
+        ret := m.ctrl.Call(m, "AuthToken", ctx, req)
+        ret0, _ := ret[0].(token.AuthTokenResponse)
+        ret1, _ := ret[1].(error)
+        return ret0, ret1
+}</span>
+
+// AuthToken indicates an expected call of AuthToken.
+func (mr *MockUsecaseMockRecorder) AuthToken(ctx, req any) *gomock.Call <span class="cov0" title="0">{
+        mr.mock.ctrl.T.Helper()
+        return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "AuthToken", reflect.TypeOf((*MockUsecase)(nil).AuthToken), ctx, req)
+}</span>
+
+// RefreshToken mocks base method.
+func (m *MockUsecase) RefreshToken(ctx context.Context, req token.RefreshTokenRequest) (token.RefreshTokenResponse, error) <span class="cov0" title="0">{
+        m.ctrl.T.Helper()
+        ret := m.ctrl.Call(m, "RefreshToken", ctx, req)
+        ret0, _ := ret[0].(token.RefreshTokenResponse)
+        ret1, _ := ret[1].(error)
+        return ret0, ret1
+}</span>
+
+// RefreshToken indicates an expected call of RefreshToken.
+func (mr *MockUsecaseMockRecorder) RefreshToken(ctx, req any) *gomock.Call <span class="cov0" title="0">{
+        mr.mock.ctrl.T.Helper()
+        return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "RefreshToken", reflect.TypeOf((*MockUsecase)(nil).RefreshToken), ctx, req)
+}</span>
+</pre>
+		
+		<pre class="file" id="file20" style="display: none">package token
+
+import (
+        "context"
+        "fmt"
+        "strconv"
+
+        ucModel "github.com/asnur/majoo-technical-test/internal/usecase/model/token"
+        "github.com/golang-jwt/jwt/v5"
+)
+
+func (u *usecase) RefreshToken(ctx context.Context, req ucModel.RefreshTokenRequest) (ucModel.RefreshTokenResponse, error) <span class="cov8" title="1">{
+        var (
+                response ucModel.RefreshTokenResponse
+        )
+
+        refreshToken, err := u.parseRefreshToken(req.RefreshToken)
+        if err != nil </span><span class="cov8" title="1">{
+                u.resource.Logger.WithContext(ctx).Error(fmt.Sprintf("[usecase.token.RefreshToken] - Error parsing refresh token: %v", err))
+                return response, err
+        }</span>
+
+        <span class="cov8" title="1">userId, err := strconv.ParseInt(refreshToken.Subject, 10, 64)
+        if err != nil </span><span class="cov8" title="1">{
+                u.resource.Logger.WithContext(ctx).Error(fmt.Sprintf("[usecase.token.RefreshToken] - Error parsing user id: %v", err))
+                return response, err
+        }</span>
+
+        <span class="cov8" title="1">authToken, err := u.AuthToken(ctx, ucModel.AuthTokenRequest{
+                UserId: userId,
+        })
+        if err != nil </span><span class="cov0" title="0">{
+                u.resource.Logger.WithContext(ctx).Error(fmt.Sprintf("[usecase.token.RefreshToken] - Error generate auth token: %v", err))
+                return response, err
+        }</span>
+
+        <span class="cov8" title="1">response = ucModel.RefreshTokenResponse(authToken)
+        return response, nil</span>
+
+}
+
+func (u *usecase) parseRefreshToken(refreshToken string) (*ucModel.RefreshToken, error) <span class="cov8" title="1">{
+        var validated ucModel.RefreshToken
+        _, err := jwt.ParseWithClaims(refreshToken, &amp;validated, func(token *jwt.Token) (interface{}, error) </span><span class="cov8" title="1">{
+                if _, ok := token.Method.(*jwt.SigningMethodRSA); !ok </span><span class="cov8" title="1">{
+                        return nil, fmt.Errorf("invalid signing method: %v", token.Header["alg"])
+                }</span>
+
+                <span class="cov8" title="1">return u.resource.Jwt.RsaPublicKey, nil</span>
+        })
+
+        <span class="cov8" title="1">if err != nil </span><span class="cov8" title="1">{
+                return nil, err
+        }</span>
+
+        <span class="cov8" title="1">return &amp;validated, err</span>
+}
+
+type IRefreshToken interface {
+        RefreshToken(ctx context.Context, req ucModel.RefreshTokenRequest) (ucModel.RefreshTokenResponse, error)
+}
+</pre>
+		
+		<pre class="file" id="file21" style="display: none">package token
+
+import (
+        "github.com/asnur/majoo-technical-test/pkg/resource"
+        "go.uber.org/dig"
+)
+
+type (
+        Usecase interface {
+                IAuthToken
+                IRefreshToken
+        }
+
+        usecase struct {
+                dig.In
+
+                resource resource.Resource
+        }
+)
+
+func New(resource resource.Resource) Usecase <span class="cov8" title="1">{
+        return &amp;usecase{
+                resource: resource,
+        }
+}</span>
+</pre>
+		
+		<pre class="file" id="file22" style="display: none">package users
+
+import (
+        "context"
+        "errors"
+        "fmt"
+
+        ucModelToken "github.com/asnur/majoo-technical-test/internal/usecase/model/token"
+        ucModel "github.com/asnur/majoo-technical-test/internal/usecase/model/user"
+        pkgErr "github.com/asnur/majoo-technical-test/pkg/errors"
+        "gorm.io/gorm"
+)
+
+func (u *usecase) Login(ctx context.Context, req ucModel.UserLoginRequest) (ucModel.UserLoginResponse, error) <span class="cov8" title="1">{
+        var (
+                response ucModel.UserLoginResponse
+                orm      = u.resource.Postgresql.DB
+        )
+
+        user, err := u.outbound.Repository.Users.Get(ctx, orm, req.ToObModel())
+        if err != nil </span><span class="cov8" title="1">{
+                u.resource.Logger.WithContext(ctx).Error(fmt.Sprintf("[usecase.users.Login] - Error get user by email: %v", err))
+                if errors.Is(err, gorm.ErrRecordNotFound) </span><span class="cov8" title="1">{
+                        return response, pkgErr.ErrInvalidCredentials
+                }</span>
+
+                <span class="cov8" title="1">return response, err</span>
+        }
+
+        <span class="cov8" title="1">valid := u.shared.ValidatePassword(user.Password, req.Password)
+        if !valid </span><span class="cov8" title="1">{
+                u.resource.Logger.WithContext(ctx).Warn(fmt.Sprintf("[usecase.users.Login] - Invalid password for email: %s", req.Email))
+                return response, pkgErr.ErrInvalidCredentials
+        }</span>
+
+        <span class="cov8" title="1">authToken, err := u.token.AuthToken(ctx, ucModelToken.AuthTokenRequest{
+                UserId: user.ID,
+        })
+        if err != nil </span><span class="cov8" title="1">{
+                u.resource.Logger.WithContext(ctx).Error(fmt.Sprintf("[usecase.users.Login] - Error generate auth token: %v", err))
+                return response, err
+        }</span>
+
+        <span class="cov8" title="1">response = ucModel.UserLoginResponse{
+                AccessToken:  authToken.Token.AccessToken,
+                RefreshToken: authToken.Token.RefreshToken,
+        }
+
+        return response, nil</span>
+}
+
+type ILogin interface {
+        Login(ctx context.Context, req ucModel.UserLoginRequest) (ucModel.UserLoginResponse, error)
+}
+</pre>
+		
+		<pre class="file" id="file23" style="display: none">// Code generated by MockGen. DO NOT EDIT.
+// Source: internal/usecase/users/usecase.go
+//
+// Generated by this command:
+//
+//        mockgen -source=internal/usecase/users/usecase.go -destination=internal/usecase/users/mock/mock.go -package=mock
+//
+
+// Package mock is a generated GoMock package.
+package mock
+
+import (
+        context "context"
+        reflect "reflect"
+
+        user "github.com/asnur/majoo-technical-test/internal/usecase/model/user"
+        gomock "go.uber.org/mock/gomock"
+)
+
+// MockUsecase is a mock of Usecase interface.
+type MockUsecase struct {
+        ctrl     *gomock.Controller
+        recorder *MockUsecaseMockRecorder
+        isgomock struct{}
+}
+
+// MockUsecaseMockRecorder is the mock recorder for MockUsecase.
+type MockUsecaseMockRecorder struct {
+        mock *MockUsecase
+}
+
+// NewMockUsecase creates a new mock instance.
+func NewMockUsecase(ctrl *gomock.Controller) *MockUsecase <span class="cov0" title="0">{
+        mock := &amp;MockUsecase{ctrl: ctrl}
+        mock.recorder = &amp;MockUsecaseMockRecorder{mock}
+        return mock
+}</span>
+
+// EXPECT returns an object that allows the caller to indicate expected use.
+func (m *MockUsecase) EXPECT() *MockUsecaseMockRecorder <span class="cov0" title="0">{
+        return m.recorder
+}</span>
+
+// Login mocks base method.
+func (m *MockUsecase) Login(ctx context.Context, req user.UserLoginRequest) (user.UserLoginResponse, error) <span class="cov0" title="0">{
+        m.ctrl.T.Helper()
+        ret := m.ctrl.Call(m, "Login", ctx, req)
+        ret0, _ := ret[0].(user.UserLoginResponse)
+        ret1, _ := ret[1].(error)
+        return ret0, ret1
+}</span>
+
+// Login indicates an expected call of Login.
+func (mr *MockUsecaseMockRecorder) Login(ctx, req any) *gomock.Call <span class="cov0" title="0">{
+        mr.mock.ctrl.T.Helper()
+        return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "Login", reflect.TypeOf((*MockUsecase)(nil).Login), ctx, req)
+}</span>
+
+// Register mocks base method.
+func (m *MockUsecase) Register(ctx context.Context, req user.UserRegisterRequest) (user.UserRegisterResponse, error) <span class="cov0" title="0">{
+        m.ctrl.T.Helper()
+        ret := m.ctrl.Call(m, "Register", ctx, req)
+        ret0, _ := ret[0].(user.UserRegisterResponse)
+        ret1, _ := ret[1].(error)
+        return ret0, ret1
+}</span>
+
+// Register indicates an expected call of Register.
+func (mr *MockUsecaseMockRecorder) Register(ctx, req any) *gomock.Call <span class="cov0" title="0">{
+        mr.mock.ctrl.T.Helper()
+        return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "Register", reflect.TypeOf((*MockUsecase)(nil).Register), ctx, req)
+}</span>
+</pre>
+		
+		<pre class="file" id="file24" style="display: none">package users
+
+import (
+        "context"
+
+        ucModel "github.com/asnur/majoo-technical-test/internal/usecase/model/user"
+)
+
+func (u *usecase) Register(ctx context.Context, req ucModel.UserRegisterRequest) (ucModel.UserRegisterResponse, error) <span class="cov8" title="1">{
+        var (
+                response ucModel.UserRegisterResponse
+                orm      = u.resource.Postgresql.DB
+        )
+
+        // Encrypt Password
+        encryptedPassword, err := u.shared.EncryptPassword(req.Password)
+        if err != nil </span><span class="cov8" title="1">{
+                u.resource.Logger.Errorf("[Register] usecase user register encrypt password error: %s", err.Error())
+                return response, err
+        }</span>
+
+        <span class="cov8" title="1">req.Password = encryptedPassword
+
+        // Create User
+        createdUser, err := u.outbound.Repository.Users.Create(ctx, orm, req.ToModel())
+        if err != nil </span><span class="cov8" title="1">{
+                u.resource.Logger.Errorf("[Register] usecase user register create user error: %s", err.Error())
+                return response, err
+        }</span>
+
+        // Prepare Response
+        <span class="cov8" title="1">response = ucModel.UserRegisterResponse{
+                ID: createdUser.ID,
+        }
+
+        return response, nil</span>
+}
+
+type IRegister interface {
+        Register(ctx context.Context, req ucModel.UserRegisterRequest) (ucModel.UserRegisterResponse, error)
+}
+</pre>
+		
+		<pre class="file" id="file25" style="display: none">package users
+
+import (
+        "github.com/asnur/majoo-technical-test/internal/outbound"
+        "github.com/asnur/majoo-technical-test/internal/usecase/shared"
+        "github.com/asnur/majoo-technical-test/internal/usecase/token"
+        "github.com/asnur/majoo-technical-test/pkg/resource"
+        "go.uber.org/dig"
+)
+
+type (
+        Usecase interface {
+                IRegister
+                ILogin
+        }
+
+        usecase struct {
+                dig.In
+
+                outbound outbound.Outbound
+                resource resource.Resource
+                shared   shared.Usecase
+                token    token.Usecase
+        }
+)
+
+func New(outbound outbound.Outbound, resource resource.Resource, shared shared.Usecase, token token.Usecase) Usecase <span class="cov8" title="1">{
+        return &amp;usecase{
+                outbound: outbound,
+                resource: resource,
+                shared:   shared,
+                token:    token,
+        }
+}</span>
+</pre>
+		
+		</div>
+	</body>
+	<script>
+	(function() {
+		var files = document.getElementById('files');
+		var visible;
+		files.addEventListener('change', onChange, false);
+		function select(part) {
+			if (visible)
+				visible.style.display = 'none';
+			visible = document.getElementById(part);
+			if (!visible)
+				return;
+			files.value = part;
+			visible.style.display = 'block';
+			location.hash = part;
+		}
+		function onChange() {
+			select(files.value);
+			window.scrollTo(0, 0);
+		}
+		if (location.hash != "") {
+			select(location.hash.substr(1));
+		}
+		if (!visible) {
+			select("file0");
+		}
+	})();
+	</script>
+</html>

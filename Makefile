@@ -38,3 +38,27 @@ mock.install:
 clean.mock:
 	@echo "🧹 Cleaning up mock files..."
 	@rm -rf mocks/
+
+# Testing commands
+test:
+	@echo "🧪 Running unit tests..."
+	go test ./internal/usecase/... -v
+
+test.coverage:
+	@echo "📊 Running tests with coverage..."
+	go test ./internal/usecase/... -cover -v
+
+test.coverage.report:
+	@echo "📈 Generating coverage report..."
+	go test ./internal/usecase/... -coverprofile=coverage.out
+	go tool cover -html=coverage.out -o coverage.html
+	@echo "Coverage report generated: coverage.html"
+
+test.coverage.func:
+	@echo "📋 Function-level coverage report..."
+	go test ./internal/usecase/... -coverprofile=coverage.out
+	go tool cover -func=coverage.out
+
+test.race:
+	@echo "🏁 Running tests with race detection..."
+	go test -race ./internal/usecase/...
