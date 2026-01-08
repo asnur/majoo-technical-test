@@ -1,0 +1,144 @@
+version: "3.8"
+
+networks:
+  majoo-net:
+    driver: bridge
+
+volumes:
+  postgres_data:
+  redis_data:
+
+services:
+  # PostgreSQL Database
+  postgres:
+    image: postgres:15-alpine
+    container_name: majoo-blog-postgres
+    environment:
+      POSTGRES_DB: majoo_blog
+      POSTGRES_USER: admin
+      POSTGRES_PASSWORD: 12345678
+      POSTGRES_INITDB_ARGS: "--encoding=UTF-8"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./migration/sql:/docker-entrypoint-initdb.d
+    ports:
+      - "5432:5432"
+    networks:
+      - majoo-net
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U admin -d majoo_blog"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    restart: unless-stopped
+
+  # Redis Cache
+  redis:
+    image: redis:7-alpine
+    container_name: majoo-blog-redis
+    command: redis-server --appendonly yes --maxmemory 128mb --maxmemory-policy allkeys-lru
+    volumes:
+      - redis_data:/data
+    ports:
+      - "6379:6379"
+    networks:
+      - majoo-net
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 3
+    restart: unless-stopped
+
+  # Main Application
+  majoo-blog:
+    build: 
+      context: .
+      dockerfile: Dockerfile
+    container_name: majoo-blog-app
+    environment:
+      # Server Configuration
+      SERVER_HOST: 0.0.0.0
+      SERVER_PORT: 8080
+      
+      # Database Configuration
+      POSTGRES_HOST: postgres
+      POSTGRES_PORT: 5432
+      POSTGRES_USERNAME: admin
+      POSTGRES_PASSWORD: 12345678
+      POSTGRES_DATABASE: majoo_blog
+      POSTGRES_SSL_MODE: disable
+      POSTGRES_MAX_IDLE_CONNECTION: 10
+      POSTGRES_MAX_OPEN_CONNECTION: 100
+      POSTGRES_MAX_LIFETIME_CONNECTION: 30s
+      
+      # Redis Configuration
+      REDIS_ADDRESS: redis:6379
+      REDIS_PASSWORD: ""
+      REDIS_DATABASE: 0
+      REDIS_COMPRESSION: true
+      
+      # JWT Configuration (Generate your own keys)
+      JWK_KID: majoo-blog-key-001
+      ACCESS_TOKEN_RSA256_PRIVATE_KEY: |
+        -----BEGIN RSA PRIVATE KEY-----
+        MIIEpAIBAAKCAQEAyq3j8w1ZU8ZU8ZU8ZU8ZU8ZU8ZU8ZU8ZU8ZU8ZU8ZU8ZU8ZU
+        // Replace with your actual private key
+        -----END RSA PRIVATE KEY-----
+      ACCESS_TOKEN_RSA256_PUBLIC_KEY: |
+        -----BEGIN PUBLIC KEY-----
+        MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAyq3j8w1ZU8ZU8ZU8ZU8Z
+        // Replace with your actual public key
+        -----END PUBLIC KEY-----
+      TOKEN_IAT_LEEWAY: 5s
+      TOKEN_AUDIENCES: majoo-blog,majoo-api
+      TOKEN_ISSUER: majoo-blog
+      ACCESS_TOKEN_VALID_FOR: 15m
+      REFRESH_TOKEN_VALID_FOR: 168h
+    ports:
+      - "8080:8080"
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    networks:
+      - majoo-net
+    healthcheck:
+      test: ["CMD", "wget", "--no-verbose", "--tries=1", "--spider", "http://localhost:8080/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+    restart: unless-stopped
+
+  # Database Migration Service (run once)
+  migrate:
+    image: migrate/migrate:v4.15.0
+    container_name: majoo-blog-migrate
+    volumes:
+      - ./migration/sql:/migrations
+    command: 
+      - "-path=/migrations"
+      - "-database=postgres://admin:12345678@postgres:5432/majoo_blog?sslmode=disable"
+      - "up"
+    depends_on:
+      postgres:
+        condition: service_healthy
+    networks:
+      - majoo-net
+    restart: "no"
+
+  # Development Tools (Optional)
+  swagger-ui:
+    image: swaggerapi/swagger-ui
+    container_name: majoo-blog-swagger
+    environment:
+      SWAGGER_JSON: /docs/swagger.json
+      BASE_URL: /swagger-ui
+    volumes:
+      - ./docs:/docs
+    ports:
+      - "8081:8080"
+    networks:
+      - majoo-net
+    restart: unless-stopped
