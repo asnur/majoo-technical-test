@@ -78,18 +78,10 @@ services:
       REDIS_DATABASE: 0
       REDIS_COMPRESSION: true
       
-      # JWT Configuration (Generate your own keys)
+      # JWT Configuration (Generate your own keys using scripts/generate-jwt-keys.sh)
       JWK_KID: majoo-blog-key-001
-      ACCESS_TOKEN_RSA256_PRIVATE_KEY: |
-        -----BEGIN RSA PRIVATE KEY-----
-        MIIEpAIBAAKCAQEAyq3j8w1ZU8ZU8ZU8ZU8ZU8ZU8ZU8ZU8ZU8ZU8ZU8ZU8ZU8ZU
-        // Replace with your actual private key
-        -----END RSA PRIVATE KEY-----
-      ACCESS_TOKEN_RSA256_PUBLIC_KEY: |
-        -----BEGIN PUBLIC KEY-----
-        MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAyq3j8w1ZU8ZU8ZU8ZU8Z
-        // Replace with your actual public key
-        -----END PUBLIC KEY-----
+      ACCESS_TOKEN_RSA256_PRIVATE_KEY: ${ACCESS_TOKEN_RSA256_PRIVATE_KEY}
+      ACCESS_TOKEN_RSA256_PUBLIC_KEY: ${ACCESS_TOKEN_RSA256_PUBLIC_KEY}
       TOKEN_IAT_LEEWAY: 5s
       TOKEN_AUDIENCES: majoo-blog,majoo-api
       TOKEN_ISSUER: majoo-blog
